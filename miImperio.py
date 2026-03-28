@@ -19,7 +19,6 @@ class Vehiculo:
     def __init__(self, nombre):
         self.nombre = nombre
 
-# Nave ahora es abstracta y obliga a sus hijas a tener informacion()
 class Nave(Combate, Vehiculo, metaclass=ABCMeta):
     def __init__(self, id_combate, clave, nombre, catalogo):
         Combate.__init__(self, id_combate, clave)
@@ -80,7 +79,6 @@ class Almacen:
     def añadir_repuesto(self, repuesto):
         self.repuestos.append(repuesto)
 
-# Usuario ahora es abstracta y obliga a sus hijos a tener rol()
 class Usuario(metaclass=ABCMeta):
     def __init__(self, nombre):
         self.nombre = nombre
@@ -121,3 +119,39 @@ class Operario(Usuario):
     def mantener_stock(self, repuesto, cantidad):
         print(f"Operario {self.nombre} ha actualizado el stock de {repuesto.nombre} a {cantidad}.")
         repuesto.set_cantidad(cantidad)
+
+class Miimperio:
+    def __init__(self):
+        self.almacenes = []
+        self.usuarios = []
+        self.naves = []
+
+    def añadir_almacen(self, almacen):
+        self.almacenes.append(almacen)
+
+    def añadir_usuario(self, usuario):
+        self.usuarios.append(usuario)
+
+    def añadir_nave(self, nave):
+        self.naves.append(nave)
+
+    def iniciar(self):
+        print("Iniciando el Sistema Milmperio...\n")
+        
+        # Simulación de la lógica principal (sin forzar errores, porque no hay excepciones)
+        almacen_endor = Almacen("Base A", "Endor")
+        motor = Repuesto("Motor", "Pedro", 1, 500.0)
+        almacen_endor.añadir_repuesto(motor)
+        self.añadir_almacen(almacen_endor)
+        
+        Paco = Comandante("Paco")
+        Paco.rol()
+        self.añadir_usuario(Paco)
+        
+        Paco.adquirir_repuesto(self.almacenes[0], "Motor") 
+        Paco.adquirir_repuesto(self.almacenes[0], "Motor") 
+        Paco.adquirir_repuesto(self.almacenes[0], "Láser") 
+
+if __name__ == "__main__":
+    milmperio = Miimperio()
+    milmperio.iniciar()
