@@ -1,3 +1,5 @@
+from abc import ABCMeta, abstractmethod
+
 class Ubicacion:
     ENDOR = "Endor"
     CUMULO = "Cúmulo Raimos"
@@ -17,11 +19,16 @@ class Vehiculo:
     def __init__(self, nombre):
         self.nombre = nombre
 
-class Nave(Combate, Vehiculo):
+# Nave ahora es abstracta y obliga a sus hijas a tener informacion()
+class Nave(Combate, Vehiculo, metaclass=ABCMeta):
     def __init__(self, id_combate, clave, nombre, catalogo):
         Combate.__init__(self, id_combate, clave)
         Vehiculo.__init__(self, nombre)
         self.catalogo = catalogo 
+
+    @abstractmethod
+    def informacion(self):
+        pass
 
 class Estacion_Espacial(Nave):
     def __init__(self, id_combate, clave, nombre, catalogo, tripulacion, pasaje, ubicacion):
@@ -30,6 +37,9 @@ class Estacion_Espacial(Nave):
         self.pasaje = pasaje
         self.ubicacion = ubicacion
 
+    def informacion(self):
+        print(f"Estación Espacial: {self.nombre}")
+
 class Nave_Estelar(Nave):
     def __init__(self, id_combate, clave, nombre, catalogo, tripulacion, pasaje, clase):
         super().__init__(id_combate, clave, nombre, catalogo)
@@ -37,10 +47,16 @@ class Nave_Estelar(Nave):
         self.pasaje = pasaje
         self.clase = clase
 
+    def informacion(self):
+        print(f"Nave Estelar de clase: {self.clase}")
+
 class Caza_Estelar(Nave):
     def __init__(self, id_combate, clave, nombre, catalogo, dotacion):
         super().__init__(id_combate, clave, nombre, catalogo)
         self.dotacion = dotacion
+
+    def informacion(self):
+        print(f"Caza Estelar: {self.nombre}")
 
 class Repuesto:
     def __init__(self, nombre, proveedor, cantidad, precio):
@@ -64,11 +80,19 @@ class Almacen:
     def añadir_repuesto(self, repuesto):
         self.repuestos.append(repuesto)
 
-class Usuario:
+# Usuario ahora es abstracta y obliga a sus hijos a tener rol()
+class Usuario(metaclass=ABCMeta):
     def __init__(self, nombre):
         self.nombre = nombre
 
+    @abstractmethod
+    def rol(self):
+        pass
+
 class Comandante(Usuario):
+    def rol(self):
+        print(f"Rol: Comandante ({self.nombre})")
+
     def consultar_repuesto(self, almacen):
         print(f"Catálogo: {almacen.nombre}")
         for r in almacen.repuestos:
@@ -91,6 +115,9 @@ class Comandante(Usuario):
             print(f"El repuesto {nombre_rep} no existe en el almacén.")
 
 class Operario(Usuario):
+    def rol(self):
+        print(f"Rol: Operario ({self.nombre})")
+
     def mantener_stock(self, repuesto, cantidad):
         print(f"Operario {self.nombre} ha actualizado el stock de {repuesto.nombre} a {cantidad}.")
         repuesto.set_cantidad(cantidad)
