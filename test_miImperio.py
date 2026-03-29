@@ -30,7 +30,7 @@ def test_crear_estacion_error_ubicacion():
 # 4. Test de compra exitosa
 def test_comandante_adquirir_exito(almacen_con_motor, comandante_paco):
     comandante_paco.adquirir_repuesto(almacen_con_motor, "Motor")
-    # El stock debe bajar a 0 tras la compra
+    # El stock debe bajar a 0 despues de la compra
     assert almacen_con_motor.repuestos[0].get_cantidad() == 0
 
 # 5. Test de compra sin stock
